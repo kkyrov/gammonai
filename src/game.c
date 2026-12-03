@@ -12,9 +12,13 @@ void game_init(GameState *game)
     game->winner = -1;
 }
 
-void game_start_turn(GameState *game)
+void game_end_turn(GameState *game)
 {
     if (game == NULL || game->game_over)
         return;
-    dice_roll(&game->dice);
+    if (game->current_player != 0 &&
+        game->current_player != 1)
+        return;
+    memset(&game->dice, 0, sizeof(game->dice));
+    game->current_player = 1 - game->current_player;
 }
