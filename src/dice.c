@@ -26,3 +26,23 @@ void dice_roll(Dice *dice)
         dice->count = 2;
     }
 }
+
+int dice_roll_start(Dice *dice)
+{
+    if (dice == NULL)
+        return -1;
+    int first;
+    int second;
+    do
+    {
+        first = (rand() % 6) + 1;
+        second = (rand() % 6) + 1;
+    }
+    while (first == second);
+    dice->values[0] = first;
+    dice->values[1] = second;
+    dice->values[2] = 0;
+    dice->values[3] = 0;
+    dice->count = 2;
+    return (first > second) ? 0 : 1;
+}
