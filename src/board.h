@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #ifndef BOARD_H
 #define BOARD_H
 #include <stdint.h>
@@ -10,4 +11,5 @@ typedef struct {
     uint8_t borne_off[PLAYERS];
 } Board;
 void board_init(Board *board);
+bool board_validation(const Board *board);
 #endif
