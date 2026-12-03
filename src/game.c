@@ -11,3 +11,10 @@ void game_init(GameState *game)
     game->game_over = false;
     game->winner = -1;
 }
+
+void game_start_turn(GameState *game)
+{
+    if (game == NULL || game->game_over)
+        return;
+    dice_roll(&game->dice);
+}
