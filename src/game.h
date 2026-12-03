@@ -10,4 +10,7 @@ typedef struct {
     bool game_over;
     int winner;
 } GameState;
+void game_init(GameState *game);
+void game_start_turn(GameState *game);
+void game_end_turn(GameState *game);
 #endif
